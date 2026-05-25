@@ -1,0 +1,14 @@
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and Caches
+error_log
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Note: vendor/ and uploads/ are NOT ignored so they will be pushed to GitHub as requested.
