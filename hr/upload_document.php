@@ -14,8 +14,15 @@ if (isset($_FILES['employee_doc']) && $_FILES['employee_doc']['error'] == 0 && !
     $docs_dir = __DIR__ . '/../uploads/employee-documents';
     if (!file_exists($docs_dir)) { mkdir($docs_dir, 0777, true); }
     
-    $file_extension = pathinfo($original_filename, PATHINFO_EXTENSION);
-    $new_filename = 'doc_' . $employee_code . '_' . uniqid() . '.' . $file_extension;
+    $file_extension = strtolower(pathinfo($original_filename, PATHINFO_EXTENSION));
+    $allowed_extensions = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'txt', 'jpg', 'jpeg', 'png'];
+    if (!in_array($file_extension, $allowed_extensions, true)) {
+        $_SESSION['upload_feedback'] = "File type not allowed.";
+        header("Location: dashboard.php");
+        exit;
+    }
+    $safe_code = preg_replace('/[^A-Za-z0-9_-]/', '', $employee_code);
+    $new_filename = 'doc_' . $safe_code . '_' . uniqid() . '.' . $file_extension;
     $new_filepath = $docs_dir . '/' . $new_filename;
     
     if (move_uploaded_file($_FILES['employee_doc']['tmp_name'], $new_filepath)) {
